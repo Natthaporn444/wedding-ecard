@@ -1949,3 +1949,76 @@ body.intro-active {
     margin-bottom: 8px;
   }
 }
+
+/* สถานที่ใต้กำหนดการ */
+.timeline-location {
+  display: block;
+  margin-top: 5px;
+  font-family: "Prompt", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  opacity: 0.75;
+}
+
+/* เส้นแบ่งสถานที่ */
+.venue-divider {
+  width: 65%;
+  height: 1px;
+  margin: 24px auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(201, 133, 140, 0.55),
+    transparent
+  );
+}
+
+/* =========================================
+   SCHEDULE ICON - FLOATING ANIMATION
+   ขยับตลอดเวลาทุกอุปกรณ์
+   ========================================= */
+
+.timeline-icon {
+  transform-origin: center;
+  animation: scheduleIconFloat 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* สลับจังหวะการขยับของแต่ละไอคอน */
+.timeline-item:nth-of-type(2) .timeline-icon {
+  animation-delay: 0.4s;
+}
+
+.timeline-item:nth-of-type(3) .timeline-icon {
+  animation-delay: 0.8s;
+}
+
+.timeline-item:nth-of-type(4) .timeline-icon {
+  animation-delay: 1.2s;
+}
+
+@keyframes scheduleIconFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg) scale(1);
+  }
+
+  25% {
+    transform: translateY(-4px) rotate(3deg) scale(1.04);
+  }
+
+  50% {
+    transform: translateY(-2px) rotate(0deg) scale(1.07);
+  }
+
+  75% {
+    transform: translateY(-5px) rotate(-2deg) scale(1.03);
+  }
+}
+
+/* รองรับผู้ใช้ที่ตั้งค่าลดการเคลื่อนไหว */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-icon {
+    animation: none;
+  }
+}
