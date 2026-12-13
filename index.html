@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Wedding E-card Link Preview -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Natthaporn & Pana | Our Wedding Day">
     <meta property="og:description" content="You're invited to celebrate our wedding day. Open our wedding invitation.">
@@ -14,6 +16,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Natthaporn & Pana | Our Wedding Day">
     <meta name="twitter:image" content="https://natthaporn444.github.io/wedding-ecard/img/envelope-cover.png">
+
   <title>Wedding E-Card | Biw &amp; Mud</title>
   <meta name="description" content="Wedding Invitation of Natthaporn & Pana | 14 March 2027">
   <meta name="theme-color" content="#f8f0f2">
@@ -103,12 +106,86 @@
           <div class="envelope-pocket"></div>
           <div class="envelope-flap"></div>
           <div class="wax-seal-heart">
-            <svg class="seal-heart-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 20.2
-                C10.8 19.1 3.5 13.8 3.5 8.8
-                C3.5 5.2 8.1 3.5 12 7.6
-                C15.9 3.5 20.5 5.2 20.5 8.8
-                C20.5 13.8 13.2 19.1 12 20.2Z"/>
+            <svg class="wax-seal-svg" viewBox="0 0 140 140" aria-hidden="true">
+              <defs>
+                <!-- ไล่สีเนื้อขี้ผึ้งชมพูโรสมุก -->
+                <radialGradient id="waxBodyGrad" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#f7b9c4"/>
+                  <stop offset="45%" stop-color="#e38898"/>
+                  <stop offset="85%" stop-color="#c96577"/>
+                  <stop offset="100%" stop-color="#a8485a"/>
+                </radialGradient>
+
+                <!-- ไล่สีไฮไลต์ขอบนูนด้านนอก -->
+                <linearGradient id="waxRimGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#ffdce2"/>
+                  <stop offset="35%" stop-color="#eb95a4"/>
+                  <stop offset="70%" stop-color="#c35e70"/>
+                  <stop offset="100%" stop-color="#f2aeb9"/>
+                </linearGradient>
+
+                <!-- ฟิลเตอร์ทำให้ตัวอักษรและเส้นขอบนูนขึ้นแบบปั๊มขี้ผึ้ง -->
+                <filter id="waxEmboss" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="1.4" stdDeviation="1.1" flood-color="#7a2736" flood-opacity="0.55"/>
+                  <feDropShadow dx="-0.6" dy="-0.8" stdDeviation="0.7" flood-color="#ffe6eb" flood-opacity="0.75"/>
+                </filter>
+              </defs>
+
+              <!-- ขอบหยักชั้นนอก (Wavy Wax Rim) -->
+              <path d="M70,7 C81,7 89,14 99,18 C109,22 120,25 125,35 C130,45 127,56 129,67 C131,78 134,89 128,99 C122,109 111,112 102,119 C93,126 85,134 73,134 C61,134 52,126 42,121 C32,116 20,113 15,103 C10,93 14,82 12,71 C10,60 7,49 13,39 C19,29 30,26 39,19 C48,12 59,7 70,7 Z"
+                    fill="url(#waxRimGrad)"/>
+
+              <!-- เนื้อขี้ผึ้งชั้นใน -->
+              <path d="M70,11 C80,11 88,17 97,21 C106,25 117,28 121,37 C126,46 123,57 125,67 C127,77 129,88 124,97 C118,106 108,109 99,115 C91,122 83,129 72,129 C61,129 53,122 44,117 C35,112 24,109 19,100 C15,91 18,81 16,71 C14,61 12,50 17,41 C23,32 33,29 41,22 C50,15 60,11 70,11 Z"
+                    fill="url(#waxBodyGrad)"/>
+
+              <!-- วงแหวนนูนด้านใน -->
+              <circle cx="70" cy="70" r="46" fill="none" stroke="#e991a0" stroke-width="2.6" filter="url(#waxEmboss)"/>
+
+              <!-- แสงสะท้อนมุกบริเวณขอบบนซ้ายและขวาล่าง -->
+              <path d="M35,28 Q54,14 78,16" fill="none" stroke="#ffeef1" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+              <path d="M118,52 Q123,72 114,92" fill="none" stroke="#ffeef1" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+
+              <!-- ตัวอักษร N&P แบบปั๊มนูน (ใช้ฟอนต์ Alex Brush ที่โหลดไว้แล้วในหน้าเว็บ) -->
+              <g filter="url(#waxEmboss)">
+                <!-- N อยู่บนซ้าย -->
+                <text x="53" y="62" text-anchor="middle"
+                      font-family="'Alex Brush', cursive"
+                      font-size="26"
+                      fill="#7d2838"
+                      stroke="#591824"
+                      stroke-width="0.5"
+                      paint-order="stroke fill"
+                      transform="rotate(-10 53 62)">N</text>
+
+                <!-- & อยู่กึ่งกลางขั้นบันได -->
+                <text x="70" y="71" text-anchor="middle"
+                      font-family="'Alex Brush', cursive"
+                      font-size="20"
+                      fill="#8c3244"
+                      stroke="#591824"
+                      stroke-width="0.4"
+                      paint-order="stroke fill"
+                      transform="rotate(-8 70 71)">&amp;</text>
+
+                <!-- P อยู่ล่างขวา -->
+                <text x="87" y="80" text-anchor="middle"
+                      font-family="'Alex Brush', cursive"
+                      font-size="26"
+                      fill="#7d2838"
+                      stroke="#591824"
+                      stroke-width="0.5"
+                      paint-order="stroke fill"
+                      transform="rotate(-8 87 80)">P</text>
+
+                <!-- หัวใจเส้นบางด้านล่าง -->
+                <path d="M70,106 C68,103.8 62.5,99.5 62.5,95.2 C62.5,92.3 65.8,90.8 68.5,93.2 C69.3,93.9 69.8,94.6 70,95.1 C70.2,94.6 70.7,93.9 71.5,93.2 C74.2,90.8 77.5,92.3 77.5,95.2 C77.5,99.5 72,103.8 70,106 Z"
+                      fill="none"
+                      stroke="#8c3244"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </g>
             </svg>
           </div>
           <div class="tap-badge">Tap to open</div>
