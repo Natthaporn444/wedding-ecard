@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding E-Card | Biw &amp; Mud</title>
+  <meta name="description" content="Wedding Invitation of Natthaporn & Pana | 14 March 2027">
+  <meta name="theme-color" content="#f8f0f2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ฉากเปิดตัวเต็มหน้าจอ: แผ่นกระดาษฟ้าพาสเทลแยกออกซ้าย-ขวา -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="false" aria-label="Wedding invitation opening">
+    <div class="intro-panel intro-panel-left"></div>
+    <div class="intro-panel intro-panel-right"></div>
+    <div class="intro-center-seam" aria-hidden="true"></div>
+    <div class="intro-wax-seal" aria-hidden="true">
+      <span class="intro-seal-monogram">N<span>&amp;</span>P</span>
+    </div>
+  </div>
+
+  <!-- ไฟล์เสียงเพลงในโฟลเดอร์ audio/ (ตรวจชื่อไฟล์ให้ตรงกับในโฟลเดอร์ audio/) -->
+  <audio id="bgMusic" loop>
+    <source src="audio/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ปุ่มกดเปิด-ปิดเพลง มุมขวาบน -->
+ 
+<button id="musicToggleBtn" class="music-btn" type="button" title="เปิด/ปิดเพลง" aria-label="เปิด/ปิดเพลง">
+  <svg class="music-control-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 18V5l11-2v13"/>
+    <circle cx="6" cy="18" r="3"/>
+    <circle cx="17" cy="16" r="3"/>
+  </svg>
+</button>
+
+
+  <main class="ecard-wrapper" id="ecardWrapper">
+
+    <!-- ช่วงที่ 1: หน้าปกต้อนรับ -->
+    <section class="cover-section" id="coverSection">
+      <!-- กลีบดอกไม้ลอยตกแต่งหน้าปก -->
+      <span class="cover-petal petal-1"></span>
+      <span class="cover-petal petal-2"></span>
+      <span class="cover-petal petal-3"></span>
+      <div>
+        <p class="welcome-text font-en">WELCOME TO OUR WEDDING</p>
+
+        <!-- อักษรย่อบ่าวสาวแบบพู่กันซ้อนกัน -->
+        <div class="monogram-couple" aria-label="N and P">
+          <span class="monogram-top">N</span>
+          <span class="monogram-amp">&amp;</span>
+          <span class="monogram-bottom">P</span>
+        </div>
+
+        <p class="couple-sub-names font-en">Natthaporn &amp; Pana</p>
+
+      </div>
+
+      <!-- ซองจดหมาย 3 มิติสีม่วงพาสเทล + ตราประทับหัวใจ -->
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-3d" id="envelope3D">
+          <div class="letter-inside">
+            <div class="letter-frame">
+          
+              <span class="letter-kicker font-en">
+                A CELEBRATION OF LOVE
+              </span>
+          
+              <div class="letter-names font-en">
+                Natthaporn <span>&amp;</span> Pana
+              </div>
+          
+              <div class="letter-divider"></div>
+          
+              <span class="letter-date font-en">
+                14 MARCH 2027
+              </span>
+          
+              <span class="letter-note">
+                SUNDAY
+              </span>
+          
+            </div>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal-heart">
+            <svg class="seal-heart-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20.2
+                C10.8 19.1 3.5 13.8 3.5 8.8
+                C3.5 5.2 8.1 3.5 12 7.6
+                C15.9 3.5 20.5 5.2 20.5 8.8
+                C20.5 13.8 13.2 19.1 12 20.2Z"/>
+            </svg>
+          </div>
+          <div class="tap-badge">Tap to open</div>
+        </div>
+      </div>
+
+      <!-- รูปคู่บ่าวสาวในโฟลเดอร์ img/ -->
+      <img src="img/couple.png" alt="Bride and Groom" class="couple-illustration" />
+    </section>
+
+    <!-- ช่วงที่ 2: เนื้อหาด้านในแบบฟูลฟังก์ชัน -->
+    <div class="inner-content" id="innerContent">
+
+      <!-- 1. LOVE STORY & MUSIC BAR -->
+
+<!-- PHOTO SECTION 1: ภาพเปิดเรื่อง -->
+<section class="photo-section reveal-item">
+  <p class="welcome-text font-en">A LITTLE MOMENT</p>
+  <h2 class="section-title font-en">OUR MEMORIES</h2>
+
+  <div class="editorial-gallery">
+    <figure class="photo-feature">
+      <img src="img/IMG_002.JPG" alt="Our memory 1" class="gallery-item" loading="lazy">
+    </figure>
+
+    <div class="photo-pair">
+      <figure>
+        <img src="img/IMG_003.JPG" alt="Our memory 2" class="gallery-item" loading="lazy">
+      </figure>
+      <figure>
+        <img src="img/IMG_12.JPG" alt="Our memory 3" class="gallery-item"loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+      <div class="glass-card reveal-item">
+        <p class="welcome-text font-en">WELCOME TO OUR LOVE STORY</p>
+        <h2 class="section-title font-en">OUR STORY</h2>
+        <img src="img/IMG_001.JPG" alt="Love Story" class="story-photo" />
+        <p class="story-quote">
+          "จากจุดเริ่มต้นเล็กๆ
+          สู่การจับมือเดินเคียงข้างกันในทุกวัน<br>
+          ขอบคุณทุกคนที่เป็นส่วนหนึ่ง
+          ในความทรงจำอันแสนพิเศษของเรา"
+        </p>
+        <button type="button" class="mini-music-pill" id="miniMusicBtn">
+          <span id="miniMusicIcon">▶</span> <span>ฟังเพลงบรรเลงระหว่างอ่านการ์ด</span>
+        </button>
+      </div>
+
+      <!-- 2. ปฏิทินเดือนสำคัญ + นับถอยหลัง -->
+      <div class="glass-card reveal-item">
+          <p class="welcome-text font-en">SAVE THE DATE</p>
+          <h2 class="section-title font-en">MARCH 2027</h2>
+          <p class="date-thai">วันอาทิตย์ที่ 14 มีนาคม พ.ศ. 2570</p>
+
+          <div class="calendar-box" id="weddingCalendar">
+            <div class="calendar-weekdays">
+              <span class="sun-col">Sun</span>
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+            </div>
+            <div class="calendar-days" id="calendarDays"></div>
+          </div>
+
+          <!-- Countdown -->
+          <div class="countdown-section">
+              <h3>COUNTDOWN TO OUR WEDDING</h3>
+
+            <div class="countdown">
+                <div class="countdown-item">
+                  <span id="days">00</span>
+                  <small>DAYS</small>
+                </div>
+
+                <div class="countdown-item">
+                  <span id="hours">00</span>
+                  <small>HOURS</small>
+                </div>
+
+                <div class="countdown-item">
+                  <span id="minutes">00</span>
+                  <small>MINUTES</small>
+                </div>
+
+                <div class="countdown-item">
+                  <span id="seconds">00</span>
+                  <small>SECONDS</small>
+                </div>
+              </div>
+            </div>
+      </div>
+      <!-- 3. แกลเลอรีรูปภาพบ่าวสาว -->
+      
+<!-- PHOTO SECTION 2: ภาพความทรงจำ -->
+<section class="photo-section reveal-item">
+  <p class="welcome-text font-en">SWEET MOMENTS</p>
+  <h2 class="section-title font-en">TOGETHER</h2>
+
+  <div class="editorial-gallery">
+    <div class="photo-pair">
+      <figure>
+        <img src="img/IMG_6742.JPG" alt="Our memory 4" class="gallery-item" loading="lazy">
+      </figure>
+      <figure>
+        <img src="img/IMG_6654.JPG" alt="Our memory 5" class="gallery-item" loading="lazy">
+      </figure>
+    </div>
+
+    <figure class="photo-feature">
+      <img src="img/IMG_6803.JPG" alt="Our memory 6" class="gallery-item" loading="lazy">
+    </figure>
+    <div class="photo-pair">
+      <figure>
+        <img src="img/IMG_011.JPG" alt="Our memory 10" class="gallery-item" loading="lazy">
+      </figure>
+      <figure>
+        <img src="img/IMG_6680.JPG" alt="Our memory 11" class="gallery-item" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+      <!-- 4. กำหนดการพิธีการ -->
+      <div class="glass-card reveal-item">
+        <p class="welcome-text font-en">WEDDING TIMELINE</p>
+        <h2 class="section-title font-en">SCHEDULE</h2>
+
+        
+        <div class="timeline-item">
+          <span class="time-badge">07:09 น.</span>
+          <span class="timeline-event">
+            <svg class="timeline-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 31 C13 24 7 18 10 11 C14 5 19 12 20 17 C21 12 27 5 31 11 C34 18 27 25 20 31Z"/>
+              <path d="M20 31 C16 23 16 16 20 9 C24 16 24 23 20 31Z"/>
+              <path d="M11 31 Q20 35 29 31"/>
+            </svg>
+            <span>พิธีสงฆ์</span>
+          </span>
+        </div>
+        
+        <div class="timeline-item">
+          <span class="time-badge">09:09 น.</span>
+          <span class="timeline-event">
+            <svg class="timeline-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 34 C15 26 12 17 15 7 C23 13 25 23 20 34Z"/>
+              <path d="M20 34 C18 24 22 15 30 10 C32 20 27 29 20 34Z"/>
+              <path d="M20 34 Q15 22 7 18"/>
+              <path d="M20 34 Q25 23 33 20"/>
+            </svg>
+            <span>พิธีแห่ขันหมาก</span>
+          </span>
+        </div>
+        
+        <div class="timeline-item">
+          <span class="time-badge">10:09 น.</span>
+          <span class="timeline-event">
+            <svg class="timeline-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 34 C15 28 8 23 9 15 C10 8 18 8 20 17 C22 8 30 8 31 15 C32 23 25 28 20 34Z"/>
+              <path d="M20 17 L20 34"/>
+              <path d="M13 29 Q20 33 27 29"/>
+            </svg>
+            <span>พิธีรดน้ำสังข์</span>
+          </span>
+        </div>
+        
+        <div class="timeline-item">
+          <span class="time-badge">12:00 น.</span>
+          <span class="timeline-event">
+            <svg class="timeline-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M9 10 L31 10 L28 21 Q20 29 12 21Z"/>
+              <path d="M20 26 L20 34"/>
+              <path d="M14 35 L26 35"/>
+              <path d="M13 7 Q16 3 19 7"/>
+              <path d="M23 7 Q26 3 29 7"/>
+            </svg>
+            <span>ฉลองมงคลสมรส<br>(โต๊ะจีน)</span>
+          </span>
+        </div>
+        
+      </div>
+
+      <!-- 5. สถานที่จัดงาน & แผนที่ -->
+      <div class="glass-card reveal-item">
+        <p class="welcome-text font-en">LOCATION</p>
+        <h2 class="section-title font-en">VENUE &amp; MAP</h2>
+        <p class="location-text">
+          <strong>บ้านเจ้าสาว</strong><br>
+          <span class="location-sub">57/1 ซอย 5 ม.1 ต.สระพัง อ.เขาย้อย จ.เพชรบุรี</span>
+        </p>
+                  
+          <a href="https://maps.app.goo.gl/kg5z5yPDCdiUbJmG7?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-action btn-primary">
+
+          <svg class="map-pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+
+          VIEW MAP
+          </a>
+
+      </div>
+      <!-- แกลเลอรีอัลบั้มรูปคู่บ่าวสาวแบบคอลลาจ (เพิ่มใหม่) -->
+      
+<!-- PHOTO SECTION 3: ภาพชุดสุดท้าย -->
+<section class="photo-section reveal-item">
+  <p class="welcome-text font-en">FOREVER & ALWAYS</p>
+  <h2 class="section-title font-en">OUR LITTLE WORLD</h2>
+
+  <div class="editorial-gallery">
+    <figure class="photo-feature">
+      <img src="img/IMG_6800.JPG" alt="Our memory 7" class="gallery-item" loading="lazy">
+    </figure>
+
+    <div class="photo-pair">
+      <figure>
+        <img src="img/IMG_015.JPG" alt="Our memory 8" class="gallery-item" loading="lazy">
+      </figure>
+      <figure>
+        <img src="img/IMG_6271.JPG" alt="Our memory 9" class="gallery-item" loading="lazy">
+      </figure>
+    </div>
+    <div class="photo-pair">
+      <figure>
+        <img src="img/IMG_013.JPG" alt="Our memory 12" class="gallery-item" loading="lazy">
+      </figure>
+      <figure>
+        <img src="img/IMG_014.JPG" alt="Our memory 13" class="gallery-item" loading="lazy">
+      </figure>
+    </div>
+
+    <figure class="photo-feature">
+      <img src="img/IMG_6727.JPG" alt="Our memory 14" class="gallery-item">
+    </figure>
+  </div>
+</section>
+      <section class="photo-section reveal-item">
+        <p class="welcome-text font-en">A BEAUTIFUL MEMORY</p>
+        <h2 class="section-title font-en">MOMENTS TO CHERISH</h2>
+
+        <div class="editorial-gallery">
+          <figure class="photo-feature">
+            <img src="img/IMG_6811.JPG" alt="Our memory 15" class="gallery-item">
+          </figure>
+        </div>
+      </section>
+      <!-- 6. ธีมสีแต่งกาย (DRESS CODE) -->
+      <div class="glass-card reveal-item">
+        <p class="welcome-text font-en">DRESS CODE</p>
+        <h2 class="section-title font-en">PASTEL THEME</h2>
+        <p class="location-sub">ขอเชิญแต่งกายโทนสีพาสเทลหวานละมุนร่วมงานกันนะคะ</p>
+
+        <div class="palette-row">
+          <div class="color-dot" style="background-color: #e4d1f3;" title="ม่วงพาสเทล"></div>
+          <div class="color-dot" style="background-color: #f7c2d0;" title="ชมพูพาสเทล"></div>
+          <div class="color-dot" style="background-color: #a8d1f0;" title="ฟ้าพาสเทล"></div>
+          <div class="color-dot" style="background-color: #b8e0c8;" title="เขียวมิ้นต์"></div>
+          <div class="color-dot" style="background-color: #fad3be;" title="ครีมพีช"></div>
+          <div class="color-dot" style="background-color: #f9e498;" title="เหลืองพาสเทล"></div>
+        </div>
+      </div>
+
+      <!-- 7. ของขวัญร่วมแสดงความยินดี -->
+      <div class="glass-card reveal-item">
+        <p class="welcome-text font-en">A SPECIAL GIFT</p>
+        
+        <h2 class="section-title font-en gift-title">
+          GIFT FOR COUPLE
+          <svg class="gift-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M6 17 H34 V35 H6 Z"/>
+            <path d="M4 12 H36 V18 H4 Z"/>
+            <path d="M20 12 V35"/>
+            <path d="M20 12 C8 12 7 3 13 3 C18 3 20 12 20 12Z"/>
+            <path d="M20 12 C32 12 33 3 27 3 C22 3 20 12 20 12Z"/>
+          </svg>
+        </h2>
+
+        <p class="location-sub">
+          เพียงได้เห็นรอยยิ้มของทุกคน
+          ในวันสำคัญก็เป็นของขวัญล้ำค่าแล้วค่ะ
+          หรือร่วมส่งคำอวยพรผ่านช่องทางด้านล่างนี้ได้เลย
+        </p>
+        <div class="qr-box">
+          <img src="img/QR.JPG" alt="Gift QR Code" class="qr-img" />
+          
+          <p class="qr-caption">
+            ขอบคุณที่ร่วมเดินทางและเป็นส่วนหนึ่ง
+            ในเรื่องราวของเราทั้งคู่ การได้มีทุกคนอยู่เคียงข้างในวันสำคัญนี้<br>
+            ทำให้วันแต่งงานของเราสมบูรณ์
+            และอบอุ่นหัวใจที่สุด
+          </p>
+        </div>
+      </div>
+
+
+      <!-- PHOTO SECTION 4: ภาพแทรกระหว่างเนื้อหา -->
+      <section class="photo-section photo-final-section reveal-item">
+        <p class="welcome-text font-en">WITH LOVE, ALWAYS</p>
+        <h2 class="section-title font-en">OUR FOREVER</h2>
+
+        <div class="editorial-gallery">
+          <figure class="photo-feature">
+            <img src="img/IMG_017.JPG" alt="Our final memory" class="gallery-item">
+          </figure>
+        </div>
+      </section>
+
+      <!-- 8. กล่องเขียนคำอวยพร -->
+      <div class="glass-card reveal-item">
+        <p class="welcome-text font-en">WEDDING WISHES</p>
+        <h2 class="section-title font-en">SEND YOUR WISHES</h2>
+        <p class="location-sub">ร่วมส่งคำอวยพรและความทรงจำดีๆ ให้กับคู่บ่าวสาว</p>
+
+        <form id="wishForm" class="wish-form">
+          <input
+            type="text"
+            id="guestName"
+            class="form-input"
+            placeholder="ชื่อของคุณ / ชื่อเล่น"
+            required
+          />
+          <textarea
+            id="guestMessage"
+            class="form-textarea"
+            placeholder="พิมพ์คำอวยพรให้คู่บ่าวสาวที่นี่..."
+            required
+          ></textarea>
+          
+          <button type="submit" id="submitBtn" class="btn-action btn-secondary">
+            <svg class="wish-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7 L12 13 L21 7"/>
+              <path d="M8 16 L10 14"/>
+              <path d="M16 16 L14 14"/>
+            </svg>
+            <span>ส่งคำอวยพร</span>
+          </button>
+
+        </form>
+
+        <p id="statusMessage" class="status-msg"></p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- หน้าต่างขยายรูปเมื่อกดที่แกลเลอรี -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <img src="" alt="Preview" id="lightboxImg" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

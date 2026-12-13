@@ -1,0 +1,1972 @@
+/* =========================================================
+   1. ตัวแปรสีและฟอนต์หลัก
+   ========================================================= */
+
+:root {
+  --primary-blue: #6e9bc5;
+  --soft-pink: #d87a90;
+  --monogram-rose: #c9858c;
+  --envelope-lilac: #d9c4ee;
+  --seal-berry: #cf69c8;
+  --soft-cream: #fdfbf7;
+  --text-dark: #4a4a4a;
+  --text-muted: #7a7a7a;
+  --card-width: 480px;
+  --envelope-width: min(312px, calc(100vw - 48px));
+  --envelope-half: calc(var(--envelope-width) / 2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================================
+     2. พื้นหลังหน้าหลักและกรอบการ์ดหลัก
+     ========================================================= */
+
+body {
+  font-family: "Prompt", sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #e9f3fc 0%, #f9e8f2 50%, #efe7fa 100%);
+  display: flex;
+  justify-content: center;
+}
+
+.ecard-wrapper {
+  width: 100%;
+  max-width: var(--card-width);
+  min-height: 100dvh;
+  background-color: var(--soft-cream);
+  box-shadow: 0 14px 40px rgba(138, 108, 175, 0.2);
+  position: relative;
+  overflow-x: hidden;
+  opacity: 1;
+  transition: opacity 1.5s ease;
+}
+
+body.intro-active .ecard-wrapper {
+  opacity: 0;
+}
+
+/* หน้าปก */
+
+.cover-section {
+  min-height: 100dvh;
+  padding: 26px 20px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  background-image: url("img/bg-01.png");
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* แสงละมุนบนหน้าปก */
+
+.cover-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+      circle at 12% 24%,
+      rgba(255, 255, 255, 0.42) 0,
+      transparent 65px
+    ),
+    radial-gradient(
+      circle at 88% 38%,
+      rgba(255, 235, 242, 0.32) 0,
+      transparent 85px
+    ),
+    radial-gradient(
+      circle at 18% 82%,
+      rgba(225, 239, 250, 0.38) 0,
+      transparent 75px
+    );
+  animation: floralGlow 7s ease-in-out infinite alternate;
+}
+
+/* กลีบดอกไม้ลอย */
+
+.cover-petal {
+  position: absolute;
+  width: 11px;
+  height: 15px;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 224, 234, 0.85),
+    rgba(219, 165, 190, 0.38)
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  animation: petalFloat 8s ease-in-out infinite;
+}
+
+.cover-petal.petal-1 {
+  left: 12%;
+  top: 28%;
+  animation-delay: 0s;
+}
+
+.cover-petal.petal-2 {
+  left: 83%;
+  top: 35%;
+  width: 8px;
+  height: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(235, 225, 249, 0.9),
+    rgba(183, 160, 211, 0.4)
+  );
+  animation-delay: 3s;
+}
+
+.cover-petal.petal-3 {
+  left: 22%;
+  top: 70%;
+  width: 9px;
+  height: 13px;
+  animation-delay: 5s;
+}
+
+@keyframes petalFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, -10px) rotate(0deg);
+  }
+  15% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(14px, 24px) rotate(100deg);
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-8px, 52px) rotate(210deg);
+  }
+}
+
+@keyframes floralGlow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* เนื้อหาด้านในหลังเปิดซอง */
+
+.inner-content {
+  display: none;
+  padding: 22px 18px 64px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    #eaf4fd 0%,
+    #f9e9f3 38%,
+    #f1e7fb 72%,
+    #ebf3fc 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.inner-content.revealed {
+  display: block;
+}
+
+.inner-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+      circle at 15% 18%,
+      rgba(255, 255, 255, 0.72) 0,
+      rgba(255, 255, 255, 0) 140px
+    ),
+    radial-gradient(
+      circle at 86% 42%,
+      rgba(247, 194, 208, 0.35) 0,
+      rgba(247, 194, 208, 0) 160px
+    ),
+    radial-gradient(
+      circle at 22% 76%,
+      rgba(168, 209, 240, 0.35) 0,
+      rgba(168, 209, 240, 0) 170px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inner-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+.font-en {
+  font-family: "Cormorant Garamond", serif;
+}
+
+/* =========================================================
+     3. ปุ่มเล่น / หยุดเพลง
+     ========================================================= */
+
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: max(16px, calc(50vw - (var(--card-width) / 2) + 14px));
+  z-index: 999;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #eadcf7;
+  box-shadow: 0 4px 12px rgba(138, 108, 175, 0.22);
+  color: #9e6bc4;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, opacity 1.5s ease;
+}
+
+body.intro-active .music-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-btn.playing {
+  animation: spinSlow 6s linear infinite;
+  color: var(--seal-berry);
+  border-color: #f3c4ee;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+     4. หน้าแรก: อักษรย่อบ่าวสาว
+     ========================================================= */
+
+.welcome-text {
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  margin-top: 15px;
+}
+
+.monogram-couple {
+  font-family: "Alex Brush", cursive;
+  color: var(--monogram-rose);
+  line-height: 0.82;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px auto 4px;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+}
+
+.monogram-top {
+  font-size: 4rem;
+  transform: translateX(-11px) rotate(-6deg);
+}
+
+.monogram-amp {
+  font-size: 1.6rem;
+  margin: -6px 0 -4px;
+  color: #d4969d;
+}
+
+.monogram-bottom {
+  font-size: 3.8rem;
+  transform: translateX(15px) translateY(-4px) rotate(-4deg);
+}
+
+.couple-sub-names {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #8f6ca8;
+  letter-spacing: 1.5px;
+  margin-top: 4px;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+}
+
+/* =========================================================
+     5. ซองจดหมาย 3D
+     ========================================================= */
+
+.envelope-stage {
+  width: var(--envelope-width);
+  margin: 12px auto;
+  perspective: 1200px;
+  cursor: pointer;
+  z-index: 50;
+  position: relative;
+  opacity: 1;
+  transition: opacity 2s ease, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.intro-active .envelope-stage {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+body:not(.intro-active) .envelope-stage {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.envelope-3d {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 312 / 194;
+  background: linear-gradient(160deg, #e2d1f3 0%, #cdb5e6 100%);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+  box-shadow: 0 3px 6px rgba(100, 75, 125, 0.08),
+    0 12px 24px rgba(100, 75, 125, 0.16), 0 24px 38px rgba(100, 75, 125, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(120, 90, 150, 0.1);
+  transition: transform 0.35s ease;
+}
+
+.envelope-3d.open {
+  overflow: visible;
+}
+
+/* แสงสะท้อนบนผิวกระดาษซอง */
+
+.envelope-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24),
+    transparent 38%,
+    rgba(255, 255, 255, 0.04) 75%,
+    rgba(120, 90, 150, 0.08)
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ขอบกระดาษบาง ๆ */
+
+.envelope-3d::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* =========================================================
+     6. การ์ดด้านในซอง
+     ========================================================= */
+
+.letter-inside {
+  position: absolute;
+  bottom: 5.15%;
+  left: 5.77%;
+  width: 88.46%;
+  height: 78.35%;
+  padding: 9px;
+  background: radial-gradient(
+      ellipse at 8% 8%,
+      rgba(232, 205, 197, 0.22),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 92% 92%,
+      rgba(218, 202, 230, 0.2),
+      transparent 36%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(160, 130, 120, 0.018) 0px,
+      rgba(160, 130, 120, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(145deg, #fffefa 0%, #fffaf6 52%, #f8efec 100%);
+  border: 1px solid #eadbd4;
+  border-radius: 4px;
+  box-shadow: 0 3px 5px rgba(90, 65, 75, 0.08),
+    0 12px 24px rgba(90, 65, 75, 0.18), 0 24px 38px rgba(90, 65, 75, 0.1),
+    inset 0 0 18px rgba(231, 207, 199, 0.16);
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease,
+    visibility 0s linear 1.2s;
+}
+
+/* ลายดอกไม้บาง ๆ บริเวณมุมการ์ด */
+
+.letter-inside::before,
+.letter-inside::after {
+  content: "";
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  opacity: 0.42;
+  background: radial-gradient(
+      ellipse at 50% 18%,
+      #d9b8bd 0 10%,
+      transparent 12%
+    ),
+    radial-gradient(ellipse at 82% 50%, #d9b8bd 0 10%, transparent 12%),
+    radial-gradient(ellipse at 50% 82%, #d9b8bd 0 10%, transparent 12%),
+    radial-gradient(ellipse at 18% 50%, #d9b8bd 0 10%, transparent 12%),
+    radial-gradient(circle at 50% 50%, #c99b9e 0 9%, transparent 11%);
+}
+
+.letter-inside::before {
+  top: 8px;
+  left: 8px;
+}
+
+.letter-inside::after {
+  right: 8px;
+  bottom: 8px;
+  transform: rotate(180deg);
+}
+
+/* กรอบการ์ด */
+
+.letter-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(201, 164, 160, 0.45);
+  outline: 1px solid rgba(207, 174, 169, 0.35);
+  outline-offset: -5px;
+  box-shadow: inset 0 0 12px rgba(220, 195, 188, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  background: radial-gradient(
+      ellipse at 0% 100%,
+      rgba(166, 190, 164, 0.22),
+      transparent 24%
+    ),
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(166, 190, 164, 0.22),
+      transparent 24%
+    );
+}
+
+/* กลีบดอกไม้ตกแต่งมุมการ์ด */
+
+.letter-frame::before,
+.letter-frame::after {
+  content: "";
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.letter-frame::before {
+  top: -22px;
+  left: -20px;
+  background: radial-gradient(
+      ellipse at 50% 80%,
+      #e9b8bd 0 17%,
+      transparent 19%
+    ),
+    radial-gradient(ellipse at 20% 50%, #e8c6d0 0 17%, transparent 19%),
+    radial-gradient(ellipse at 80% 50%, #e8c6d0 0 17%, transparent 19%),
+    radial-gradient(ellipse at 50% 20%, #efd0ce 0 17%, transparent 19%),
+    radial-gradient(circle at 50% 50%, #d9a77f 0 7%, transparent 9%);
+}
+
+.letter-frame::after {
+  right: -20px;
+  bottom: -22px;
+  background: radial-gradient(
+      ellipse at 50% 80%,
+      #e9b8bd 0 17%,
+      transparent 19%
+    ),
+    radial-gradient(ellipse at 20% 50%, #e8c6d0 0 17%, transparent 19%),
+    radial-gradient(ellipse at 80% 50%, #e8c6d0 0 17%, transparent 19%),
+    radial-gradient(ellipse at 50% 20%, #efd0ce 0 17%, transparent 19%),
+    radial-gradient(circle at 50% 50%, #d9a77f 0 7%, transparent 9%);
+}
+
+/* ข้อความบนการ์ด */
+
+.letter-kicker {
+  font-size: 0.57rem;
+  letter-spacing: 2px;
+  color: #ad8987;
+}
+
+.letter-names {
+  font-size: 1.65rem;
+  color: #a77b80;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.letter-names span {
+  font-size: 1.1rem;
+  color: #c99a9d;
+  font-style: italic;
+}
+
+.letter-divider {
+  width: 55px;
+  height: 1px;
+  background: #d8b9b3;
+  margin: 3px 0;
+}
+
+.letter-date {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: #9d7777;
+}
+
+.letter-note {
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: #b49b91;
+}
+
+.letter-inside p {
+  font-size: 0.9rem;
+  color: #9e6bc4;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* เมื่อเปิดซอง การ์ดเลื่อนขึ้นมาเพียงบางส่วน */
+
+.envelope-3d.open .letter-inside {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-65px) scale(1);
+  z-index: 4;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease,
+    visibility 0s;
+  transition-delay: 0.28s, 0.28s, 0s;
+}
+
+/* =========================================================
+     7. ส่วนประกอบซองด้านหน้าและปากซอง
+     ========================================================= */
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.22),
+    inset 0 -5px 10px rgba(105, 76, 135, 0.1);
+}
+
+/* สามเหลี่ยมด้านหน้าซอง */
+
+.envelope-pocket::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: var(--envelope-half) solid transparent;
+  border-right: var(--envelope-half) solid transparent;
+  border-bottom: 108px solid #e4d4f5;
+  filter: drop-shadow(0 -2px 3px rgba(108, 82, 140, 0.14));
+}
+
+/* รอยพับด้านข้างซอง */
+
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 50% solid #d9c4ee;
+  border-right: 50% solid #d2bce9;
+  border-top: 50% solid transparent;
+  border-bottom: 50% solid transparent;
+}
+
+/* ฝาซอง */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 116px;
+  top: 1.7px;
+  background: #cfb7e7;
+  border-radius: 5px 5px 0 0;
+  clip-path: path("M 0 0 H 312 V 0 L 160 114 Q 156 118 152 114 Z");
+
+  transform: rotateX(0deg);
+  transform-origin: top center;
+  backface-visibility: visible;
+
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), filter 1s ease;
+
+  z-index: 3;
+  filter: drop-shadow(0 1px 1px rgba(98, 72, 130, 0.06));
+}
+
+/* เมื่อเปิดซอง */
+.envelope-3d.open .envelope-flap {
+  transform: rotateX(180deg) translateZ(-2px);
+  z-index: 1;
+  filter: brightness(0.96);
+  transition-delay: 0.12s;
+}
+/* =========================================================
+     8. ตราขี้ผึ้งเดิม
+     คงรูปทรง สี และขนาดตามต้นฉบับ
+     ========================================================= */
+
+.wax-seal-heart {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #e48ce0,
+    var(--seal-berry) 68%,
+    #ad4da8 100%
+  );
+  border: 2px dashed rgba(255, 224, 252, 0.75);
+  box-shadow: 0 5px 12px rgba(155, 65, 150, 0.35);
+  color: #ffe8fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.32rem;
+  z-index: 4;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.wax-seal-heart::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  width: 17px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  filter: blur(3px);
+  transform: rotate(-35deg);
+  pointer-events: none;
+}
+
+.seal-heart-icon {
+  width: 25px;
+  height: 25px;
+  fill: #ffe8fc;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  display: block;
+}
+
+/* ตราขี้ผึ้งค่อย ๆ จางหายเมื่อเปิดซอง */
+
+.envelope-3d.open .wax-seal-heart {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.72) rotate(-12deg);
+  pointer-events: none;
+}
+
+/* =========================================================
+     9. ป้าย Tap และแอนิเมชัน
+     ========================================================= */
+
+.tap-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-dark);
+  font-size: 0.56rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  animation: pulseHint 2s infinite;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tap-badge::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 35%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.85),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: tapShimmer 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseHint {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@keyframes tapShimmer {
+  0%,
+  65% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+.envelope-3d.open .tap-badge {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+     10. โลโก้ N&P และภาพคู่
+     ========================================================= */
+
+.ecard-wrapper.card-opened .monogram-couple {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.94);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  transition-delay: 0.45s;
+  pointer-events: none;
+}
+
+.couple-illustration {
+  width: 80%;
+  max-width: 280px;
+  max-height: 40dvh;
+  object-fit: contain;
+  object-position: center bottom;
+  margin: auto auto 0;
+  transform: translateY(14px);
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.08));
+}
+
+/* =========================================================
+     11. การ์ดเนื้อหาด้านใน + Scroll Reveal
+     ========================================================= */
+
+.glass-card {
+  max-width: 100%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 22px;
+  padding: 22px 18px;
+  margin: 16px 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 24px rgba(138, 108, 175, 0.14);
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: #8f6ca8;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.story-photo {
+  width: 100%;
+  max-height: 230px;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 6px;
+  box-shadow: 0 8px 20px rgba(138, 108, 175, 0.14);
+  margin: 8px 0 12px;
+}
+
+.story-quote {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-dark);
+  font-style: italic;
+}
+
+.mini-music-pill {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #e7f3fe, #fce8f2, #f1e6fb);
+  border: 1px solid #e5d4f5;
+  color: #8f6ca8;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: "Prompt", sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mini-music-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(143, 108, 168, 0.15);
+}
+
+/* =========================================================
+     12. ปฏิทินแต่งงาน
+     ========================================================= */
+
+.calendar-box {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff 0%, #fdfaff 100%);
+  border: 1px solid #ece0f7;
+  border-radius: 20px;
+  padding: 17px 13px 16px;
+  margin: 14px 0 18px;
+  box-shadow: 0 7px 22px rgba(143, 108, 168, 0.09),
+    inset 0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px 4px;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  padding-bottom: 11px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f0e8f5;
+}
+
+.calendar-weekdays span {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #8f6ca8;
+  padding-bottom: 2px;
+}
+
+.calendar-weekdays .sun-col {
+  color: var(--soft-pink);
+}
+
+.cal-day {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.83rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  border-radius: 50%;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.cal-day:nth-child(7n + 1) {
+  color: #d08799;
+}
+
+.cal-day.empty {
+  pointer-events: none;
+}
+
+.cal-day.is-wedding-day {
+  position: relative;
+  background: transparent;
+  color: #c75f7e;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.cal-day.is-wedding-day::before {
+  content: "";
+  position: absolute;
+  width: 42px;
+  height: 38px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cpath d='M22 35 C17 31 4 21 4 12 C4 4 14 1 20 9 C22 11 22 11 24 8 C30 0 41 5 40 14 C39 22 28 31 22 35' fill='none' stroke='%23df91a5' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='150' stroke-dashoffset='150'%3E%3Canimate attributeName='stroke-dashoffset' values='150;0;0;150' keyTimes='0;0.4;0.65;1' dur='3.2s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: -1;
+  animation: heartHandDraw 2.9s ease-in-out infinite;
+}
+
+.cal-day.is-wedding-day::after {
+  content: none;
+}
+
+@keyframes heartHandDraw {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(-5deg) scale(1);
+  }
+  45% {
+    transform: translate(-50%, -50%) rotate(-2deg) scale(1.04);
+  }
+  65% {
+    transform: translate(-50%, -50%) rotate(-5deg) scale(1);
+  }
+}
+
+/* =========================================================
+     13. นับถอยหลัง
+     ========================================================= */
+
+.countdown-section {
+  margin-top: 40px;
+  padding: 30px 10px;
+  border-top: 1px solid #eadfd3;
+  border-bottom: 1px solid #eadfd3;
+  text-align: center;
+}
+
+.countdown-section h3 {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #a8897c;
+  margin-bottom: 25px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.countdown-item span {
+  font-size: 28px;
+  color: #96776d;
+  font-weight: 400;
+}
+
+.countdown-item small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #a99a92;
+}
+
+/* =========================================================
+     14. PHOTO GALLERY
+     ========================================================= */
+
+.photo-section {
+  margin: 32px 0 38px;
+  padding: 24px 14px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 22px;
+  box-shadow: 0 10px 28px rgba(138, 108, 175, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.photo-section .welcome-text {
+  margin-top: 2px;
+  font-size: 0.76rem;
+  letter-spacing: 3px;
+  color: #b28a9b;
+}
+
+.photo-section .section-title {
+  margin-bottom: 20px;
+  font-size: 1.65rem;
+  letter-spacing: 1.5px;
+  color: #9475a9;
+}
+
+.editorial-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+}
+
+.photo-feature {
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(126, 102, 162, 0.13);
+  overflow: hidden;
+}
+
+.photo-feature img {
+  display: block;
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 9px;
+}
+
+.photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.photo-pair figure {
+  min-width: 0;
+  margin: 0;
+  padding: 5px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 7px 18px rgba(126, 102, 162, 0.11);
+  overflow: hidden;
+}
+
+.photo-pair img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+.photo-section .gallery-item {
+  cursor: zoom-in;
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-section.visible .gallery-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.photo-section.visible .photo-feature .gallery-item {
+  transition-delay: 0.08s;
+}
+
+.photo-section.visible .photo-pair figure:first-child .gallery-item {
+  transition-delay: 0.12s;
+}
+
+.photo-section.visible .photo-pair figure:nth-child(2) .gallery-item {
+  transition-delay: 0.28s;
+}
+
+.photo-section .gallery-item:hover {
+  transform: scale(1.025);
+}
+
+.photo-section:last-of-type .photo-feature img {
+  height: 320px;
+}
+
+.photo-final-section .photo-feature img {
+  height: 320px;
+}
+
+/* Lightbox */
+
+.lightbox-modal {
+  display: none;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 22, 40, 0.82);
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-modal.active {
+  display: flex;
+  pointer-events: auto;
+}
+
+.lightbox-modal img {
+  max-width: 92vw;
+  max-height: 82dvh;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================
+     15. ข้อมูลสถานที่และกำหนดการ
+     ========================================================= */
+
+.date-thai {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #7c5c96;
+}
+
+.location-text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.location-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Timeline */
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 5px;
+  border-bottom: 1px solid rgba(230, 220, 240, 0.75);
+  font-size: 0.88rem;
+  text-align: left;
+  opacity: 0;
+  animation: timelineAppear 0.8s ease forwards;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 122px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(216, 122, 144, 0.15),
+    rgba(143, 108, 168, 0.55),
+    rgba(216, 122, 144, 0.15)
+  );
+  transform-origin: top;
+  animation: timelineLine 1.2s ease both;
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: 118px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #d88a9d;
+  box-shadow: 0 0 0 3px rgba(216, 138, 157, 0.12);
+  transform: translateY(-50%);
+  animation: timelineDot 2.5s ease-in-out infinite;
+}
+
+.time-badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 78px;
+  padding: 6px 8px;
+  background: linear-gradient(135deg, #f4ecfb, #fff0f3);
+  border: 1px solid #eadcf3;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8f6ca8;
+  white-space: nowrap;
+}
+
+.timeline-item > span:last-child {
+  color: #5d5660;
+  line-height: 1.6;
+  padding-left: 22px;
+}
+
+.timeline-event {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 22px;
+  color: #655b65;
+  line-height: 1.6;
+}
+
+.timeline-icon {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #c58e9d;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  transition: transform 0.5s ease, stroke 0.5s ease;
+}
+
+.timeline-item:nth-of-type(1) .timeline-icon {
+  stroke: #d18da5;
+}
+
+.timeline-item:nth-of-type(2) .timeline-icon {
+  stroke: #91a995;
+}
+
+.timeline-item:nth-of-type(3) .timeline-icon {
+  stroke: #c58e9d;
+}
+
+.timeline-item:nth-of-type(4) .timeline-icon {
+  stroke: #c5a77e;
+}
+
+.timeline-item:hover .timeline-icon {
+  transform: translateY(-3px) rotate(-4deg);
+}
+
+.timeline-item:last-child {
+  border-bottom: none;
+}
+
+.timeline-item:nth-of-type(1) {
+  animation-delay: 0.2s;
+}
+
+.timeline-item:nth-of-type(2) {
+  animation-delay: 0.5s;
+}
+
+.timeline-item:nth-of-type(3) {
+  animation-delay: 0.8s;
+}
+
+.timeline-item:nth-of-type(4) {
+  animation-delay: 1.1s;
+}
+
+@keyframes timelineAppear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes timelineLine {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes timelineDot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(216, 138, 157, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(216, 138, 157, 0.18);
+  }
+}
+
+/* =========================================================
+     16. ธีมสี ของขวัญ และคำอวยพร
+     ========================================================= */
+
+.palette-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.color-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.qr-box {
+  margin-top: 12px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px dashed #dcc9ee;
+}
+
+.qr-img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.qr-caption {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* แบบฟอร์มคำอวยพร */
+
+.wish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #e3d5f0;
+  border-radius: 12px;
+  font-family: "Prompt", sans-serif;
+  font-size: 0.88rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--text-dark);
+  outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: #9e6bc4;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* =========================================================
+     17. BUTTON SYSTEM
+     ========================================================= */
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 18px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  text-align: center;
+  font-family: "Prompt", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #9f7cc4, #b799d8);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(159, 124, 196, 0.25);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #dc839c, #eaa1b6);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(220, 131, 156, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-action:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 8px 18px rgba(159, 124, 196, 0.3);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(197, 142, 157, 0.22);
+}
+
+.btn-action:active:not(:disabled),
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-action:disabled,
+.btn-secondary:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.btn-secondary:disabled {
+  animation: wishSending 1.4s ease-in-out infinite;
+}
+
+@keyframes wishSending {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(197, 142, 157, 0);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(197, 142, 157, 0.3);
+  }
+}
+
+/* ไอคอน */
+
+.map-pin-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -3px;
+  margin-right: 6px;
+  transition: transform 0.35s ease;
+}
+
+.btn-action:hover .map-pin-icon {
+  transform: translateY(-2px);
+}
+
+.music-control-icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+.music-btn:hover .music-control-icon,
+.mini-music-pill:hover .music-control-icon {
+  transform: scale(1.1);
+}
+
+#miniMusicIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.gift-icon {
+  width: 29px;
+  height: 29px;
+  fill: none;
+  stroke: #c58e9d;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  transition: transform 0.4s ease;
+}
+
+.gift-title:hover .gift-icon {
+  transform: translateY(-3px) rotate(-5deg);
+}
+
+.wish-icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.btn-secondary:hover .wish-icon {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+.status-msg {
+  font-size: 0.84rem;
+  margin-top: 8px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* =========================================================
+     18. INTRO CURTAIN
+     ฉากประตูสีฟ้าเต็มหน้าจอ
+     ========================================================= */
+
+body.intro-active {
+  overflow: hidden;
+}
+
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10000;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: auto;
+  perspective: 1600px;
+  overflow: hidden;
+  background: #dcecf8;
+  transition: opacity 0.7s ease 2s;
+}
+
+.intro-panel {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  background: radial-gradient(
+      ellipse at 50% 48%,
+      rgba(255, 255, 255, 0.46),
+      transparent 58%
+    ),
+    linear-gradient(145deg, #e8f4fc 0%, #d6e9f7 48%, #c8deef 100%);
+  box-shadow: inset 0 0 45px rgba(107, 151, 184, 0.12);
+  transition: transform 2.1s cubic-bezier(0.76, 0, 0.22, 1), filter 2.1s ease;
+  will-change: transform;
+}
+
+.intro-panel-left {
+  transform-origin: left center;
+  border-right: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.intro-panel-right {
+  transform-origin: right center;
+  border-left: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* ผิวกระดาษ */
+
+.intro-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent 100%
+    );
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.intro-center-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: rgba(113, 151, 180, 0.2);
+  box-shadow: 0 0 14px rgba(75, 112, 143, 0.12);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+/* ตราขี้ผึ้งบนประตู */
+
+.intro-wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(88px, 16vw, 116px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 48% 52% 51% 49% / 52% 47% 53% 48%;
+  background: radial-gradient(
+    circle at 31% 25%,
+    #f0b4bd 0%,
+    #d98c9b 27%,
+    #bd6f83 68%,
+    #985368 100%
+  );
+  border: 1px solid rgba(255, 235, 235, 0.88);
+  box-shadow: 0 12px 26px rgba(86, 101, 126, 0.28),
+    0 3px 5px rgba(105, 64, 81, 0.22), inset 0 3px 5px rgba(255, 255, 255, 0.48),
+    inset 0 -5px 8px rgba(103, 43, 64, 0.22);
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.55s ease;
+  pointer-events: none;
+}
+
+.intro-wax-seal::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 231, 231, 0.56);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.22);
+}
+
+.intro-wax-seal::after {
+  content: "";
+  position: absolute;
+  top: 13%;
+  left: 20%;
+  width: 32%;
+  height: 17%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  filter: blur(5px);
+  transform: rotate(-28deg);
+}
+
+.intro-seal-monogram {
+  position: relative;
+  z-index: 1;
+  color: #fff4f1;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(25px, 5vw, 37px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  text-shadow: 0 1px 2px rgba(101, 48, 64, 0.28);
+}
+
+.intro-seal-monogram span {
+  display: inline-block;
+  margin: 0 2px;
+  font-size: 0.68em;
+  font-style: italic;
+  vertical-align: 4px;
+}
+
+/* ประตูเปิดแยกซ้ายและขวา */
+
+.intro-curtain.is-opening .intro-panel-left {
+  transform: translateX(-101%) rotateY(7deg);
+  filter: brightness(1.04);
+}
+
+.intro-curtain.is-opening .intro-panel-right {
+  transform: translateX(101%) rotateY(-7deg);
+  filter: brightness(1.04);
+}
+
+.intro-curtain.is-opening .intro-wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72) rotate(-12deg);
+  filter: blur(3px);
+}
+
+.intro-curtain.is-opening .intro-center-seam {
+  opacity: 0;
+}
+
+.intro-curtain.is-opening {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* สถานะเมื่อประตูเปิดเสร็จ */
+
+.intro-curtain.is-finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.8s,
+    visibility 0s linear 1.9s;
+}
+
+/* =========================================================
+     19. แอนิเมชันซองขยับก่อนกดเปิด
+     ========================================================= */
+
+.envelope-3d:not(.open) {
+  transform-origin: center center;
+  animation: envelopeIdle 4.5s ease-in-out infinite;
+}
+
+@keyframes envelopeIdle {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-5px) rotate(-1.2deg);
+  }
+  40% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+  60% {
+    transform: translateY(-6px) rotate(0.5deg);
+  }
+  80% {
+    transform: translateY(-1px) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.envelope-3d.open {
+  animation: none;
+}
+
+/* =========================================================
+     20. RESPONSIVE
+     มือถือ / iPad / Desktop
+     ========================================================= */
+
+@media (max-width: 520px) {
+  body {
+    display: block;
+    background: var(--soft-cream);
+  }
+
+  .ecard-wrapper {
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  .inner-content {
+    padding: 18px 14px 56px;
+  }
+
+  .music-btn {
+    right: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .envelope-stage {
+    transform: none;
+    margin-bottom: 12px;
+  }
+
+  .photo-section {
+    padding: 19px 10px;
+    margin: 25px 0 30px;
+  }
+
+  .photo-feature img {
+    height: 235px;
+  }
+
+  .photo-pair {
+    gap: 8px;
+  }
+
+  .photo-pair img {
+    height: 150px;
+  }
+
+  .photo-final-section .photo-feature img {
+    height: 260px;
+  }
+
+  .timeline-event {
+    gap: 8px;
+    padding-left: 0;
+    min-width: 0;
+  }
+
+  .timeline-event span {
+    min-width: 0;
+  }
+
+  .timeline-item > span:last-child {
+    padding-left: 0;
+    min-width: 0;
+  }
+
+  .timeline-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 86px 1fr;
+    gap: 14px;
+    font-size: 0.82rem;
+  }
+
+  .timeline-item::before {
+    left: 108px;
+  }
+
+  .timeline-item::after {
+    left: 104px;
+  }
+
+  .time-badge {
+    min-width: 72px;
+    font-size: 0.74rem;
+  }
+
+  .timeline-item > span:last-child {
+    padding-left: 18px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .envelope-stage {
+    transform: none;
+    margin-bottom: 12px;
+  }
+}
+
+/* =========================================================
+     21. ลดการเคลื่อนไหวตามการตั้งค่าของผู้เข้าชม
+     ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-panel,
+  .intro-wax-seal,
+  .intro-center-seam,
+  .envelope-flap,
+  .letter-inside,
+  .wax-seal-heart,
+  .monogram-couple {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* จัดข้อความให้อ่านง่ายบนมือถือ */
+@media (max-width: 520px) {
+  .story-quote,
+  .location-sub,
+  .qr-caption {
+    line-height: 1.9;
+    text-align: center;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .story-quote br,
+  .location-sub br,
+  .qr-caption br {
+    display: block;
+    content: "";
+    margin-bottom: 8px;
+  }
+}

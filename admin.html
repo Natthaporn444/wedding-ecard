@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบหลังบ้าน - อ่านคำอวยพรงานแต่ง</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f3f7fb;
+      color: #333;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      color: #6e9bc5;
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+    .count-badge {
+      background: #f3a6b8;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+    .wish-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid #6e9bc5;
+    }
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .guest-name {
+      font-weight: 600;
+      color: #d87a90;
+      font-size: 1rem;
+    }
+    .wish-time {
+      font-size: 0.78rem;
+      color: #999;
+    }
+    .wish-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    /* ระบบเข้าสู่ระบบ Admin */
+.login-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #6e9bc5;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#loginStatus {
+  color: #d87a90;
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+
+#logoutBtn {
+  display: none;
+  margin-bottom: 16px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #e8edf3;
+  color: #526579;
+  font-family: inherit;
+  cursor: pointer;
+}
+/* ปุ่มลบคำอวยพร */
+.delete-wish-btn {
+  margin-top: 14px;
+  padding: 7px 16px;
+  border: 1px solid #f0c5ce;
+  border-radius: 20px;
+  background: #fff5f7;
+  color: #d87a90;
+  font-family: 'Prompt', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.delete-wish-btn:hover {
+  background: #d87a90;
+  color: white;
+  box-shadow: 0 3px 10px rgba(216, 122, 144, 0.2);
+}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>💌 คำอวยพรทั้งหมดจากแขก</h1>
+      <span id="totalCount" class="count-badge">กำลังโหลดข้อมูล...</span>
+    </div>
+
+    <div class="login-box" id="loginBox">
+      <h3>เข้าสู่ระบบสำหรับบ่าวสาว</h3>
+    
+      <form id="loginForm">
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="อีเมล"
+          required
+        />
+    
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="รหัสผ่าน"
+          required
+        />
+    
+        <button type="submit">เข้าสู่ระบบ</button>
+      </form>
+    
+      <p id="loginStatus"></p>
+    </div>
+    
+    <button id="logoutBtn">ออกจากระบบ</button>
+    <button id="exportExcelBtn" style="
+          display: none;
+          margin-bottom: 16px;
+          padding: 9px 16px;
+          border: none;
+          border-radius: 8px;
+          background: #6e9bc5;
+          color: white;
+          font-family: inherit;
+          cursor: pointer;"
+          >
+          ดาวน์โหลด Excel
+    </button>
+    <button id="exportPdfBtn" style="
+        display: none;
+        margin-bottom: 16px;
+        margin-left: 8px;
+        padding: 9px 16px;
+        border: none;
+        border-radius: 8px;
+        background: #d87a90;
+        color: white;
+        font-family: inherit;
+        cursor: pointer;
+      ">
+        ดาวน์โหลด PDF
+    </button>
+    
+    <div id="wishesList" style="display: none;"></div>
+  </div>
+
+<!-- ไลบรารีสำหรับสร้างไฟล์ PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script type="module">
+  // 1. นำเข้า Firebase
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
+  import {
+    getFirestore,
+    collection,
+    query,
+    orderBy,
+    onSnapshot,
+    doc,
+    deleteDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  // 2. Firebase Config
+  // ใช้ค่าจริงชุดเดียวกับใน script.js
+  const firebaseConfig = {
+            apiKey: "AIzaSyCRGKSXPSSGWbPrewBsKAVT75J45bK5nUo",
+            authDomain: "e-card-wedding-cb2a5.firebaseapp.com",
+            projectId: "e-card-wedding-cb2a5",
+            storageBucket: "e-card-wedding-cb2a5.firebasestorage.app",
+            messagingSenderId: "664748614240",
+            appId: "1:664748614240:web:65a79208687d215da5d905",
+            measurementId: "G-CBN06CSQ11",
+          };
+
+  // 3. เริ่มต้น Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  // 4. เชื่อมโยง HTML
+  const loginBox = document.getElementById("loginBox");
+  const loginForm = document.getElementById("loginForm");
+  const loginStatus = document.getElementById("loginStatus");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const wishesList = document.getElementById("wishesList");
+  const totalCount = document.getElementById("totalCount");
+
+  let unsubscribeWishes = null;
+
+  // เก็บคำอวยพรไว้สำหรับส่งออก Excel
+  let currentWishes = [];
+
+  // 5. ระบบ Login
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    loginStatus.textContent = "กำลังเข้าสู่ระบบ...";
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      loginStatus.textContent = "";
+      loginForm.reset();
+    } catch (error) {
+      console.error("Login error:", error);
+
+      loginStatus.textContent =
+        "เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบอีเมลและรหัสผ่าน";
+    }
+  });
+
+  // 6. ระบบ Logout
+  logoutBtn.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  });
+
+  // 7. แสดงคำอวยพรจาก Firestore
+  function loadWishes() {
+    const q = query(
+      collection(db, "wedding_wishes"),
+      orderBy("createdAt", "desc")
+    );
+
+    unsubscribeWishes = onSnapshot(
+      q,
+      (snapshot) => {
+        wishesList.innerHTML = "";
+        // เก็บข้อมูลคำอวยพรจาก Firebase
+        currentWishes = snapshot.docs.map((doc) => doc.data());
+        totalCount.textContent = `ทั้งหมด ${snapshot.size} ข้อความ`;
+        
+
+        if (snapshot.empty) {
+          wishesList.innerHTML =
+            '<p style="text-align:center;color:#888;">ยังไม่มีคำอวยพรเข้ามาในขณะนี้</p>';
+          return;
+        }
+
+        snapshot.forEach((wishDoc) => {
+          const data = wishDoc.data();
+
+          const dateStr = data.createdAt
+            ? data.createdAt.toDate().toLocaleString("th-TH", {
+                dateStyle: "short",
+                timeStyle: "short"
+              })
+            : "เมื่อสักครู่";
+
+            const card = document.createElement("div");
+card.className = "wish-card";
+
+card.innerHTML = `
+  <div class="wish-header">
+    <span class="guest-name">
+      จาก: ${escapeHTML(data.name)}
+    </span>
+
+    <span class="wish-time">
+      ${escapeHTML(dateStr)}
+    </span>
+  </div>
+
+  <div class="wish-text">
+    ${escapeHTML(data.message)}
+  </div>
+
+  <button class="delete-wish-btn" type="button">
+    ลบคำอวยพร
+  </button>
+`;
+
+    // เมื่อกดปุ่มลบ
+    card.querySelector(".delete-wish-btn").addEventListener("click", async () => {
+
+      const confirmDelete = confirm(
+        `ต้องการลบคำอวยพรจาก ${data.name} ใช่หรือไม่?`
+      );
+
+      if (!confirmDelete) return;
+
+      try {
+        await deleteDoc(doc(db, "wedding_wishes", wishDoc.id));
+        alert("ลบคำอวยพรเรียบร้อยแล้ว");
+
+      } catch (error) {
+        console.error("Delete error:", error);
+        alert("ไม่สามารถลบคำอวยพรได้ กรุณาลองอีกครั้ง");
+      }
+    });
+
+    wishesList.appendChild(card);
+        });
+      },
+      (error) => {
+        console.error("Firestore error:", error);
+        totalCount.textContent = "ไม่สามารถโหลดคำอวยพรได้";
+      }
+    );
+  }
+      // 7.1 ระบบดาวน์โหลดคำอวยพรเป็นไฟล์ Excel (CSV)
+    document.getElementById("exportExcelBtn").addEventListener("click", () => {
+
+      if (currentWishes.length === 0) {
+        alert("ยังไม่มีคำอวยพรให้ดาวน์โหลด");
+        return;
+      }
+
+      // สร้างหัวตาราง
+      const rows = [
+        ["ชื่อผู้ส่ง", "ข้อความอวยพร", "วันที่ส่ง"],
+
+        // นำข้อมูลจาก Firebase มาใส่ในตาราง
+        ...currentWishes.map((wish) => [
+          wish.name,
+          wish.message,
+          wish.createdAt
+            ? wish.createdAt.toDate().toLocaleString("th-TH")
+            : ""
+        ])
+      ];
+
+      // แปลงข้อมูลเป็น CSV
+      const csv = rows
+        .map((row) =>
+          row.map((value) =>
+            `"${String(value ?? "").replace(/"/g, '""')}"`
+          ).join(",")
+        )
+        .join("\r\n");
+
+      // รองรับภาษาไทยใน Excel
+      const blob = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;"
+      });
+
+      // ดาวน์โหลดไฟล์
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "Wedding-Wishes.csv";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    });
+
+    // 7.2 ระบบบันทึกคำอวยพรเป็น PDF
+document.getElementById("exportPdfBtn").addEventListener("click", () => {
+
+if (currentWishes.length === 0) {
+  alert("ยังไม่มีคำอวยพรให้บันทึก");
+  return;
+}
+
+// สร้างหน้าต่างใหม่
+const printWindow = window.open("", "_blank");
+
+if (!printWindow) {
+  alert("กรุณาอนุญาตให้เปิดหน้าต่างใหม่");
+  return;
+}
+
+// สร้างเนื้อหาคำอวยพร
+const content = currentWishes.map((wish, index) => {
+  const date = wish.createdAt
+    ? wish.createdAt.toDate().toLocaleString("th-TH")
+    : "";
+
+  return `
+    <article class="wish">
+      <h3>${index + 1}. จาก ${escapeHTML(wish.name)}</h3>
+      <p>${escapeHTML(wish.message)}</p>
+      <small>${escapeHTML(date)}</small>
+    </article>
+  `;
+}).join("");
+
+// สร้างเอกสาร HTML สำหรับพิมพ์
+const page = printWindow.document;
+
+page.documentElement.lang = "th";
+page.head.innerHTML = `
+  <meta charset="UTF-8">
+  <title>Wedding Wishes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: Prompt, sans-serif;
+      color: #4a4a4a;
+      padding: 25px;
+      line-height: 1.8;
+    }
+
+    h1 {
+      text-align: center;
+      color: #c9858c;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #9475a9;
+    }
+
+    .wish {
+      border-bottom: 1px solid #eadde5;
+      padding: 15px 0;
+      page-break-inside: avoid;
+    }
+
+    .wish h3 {
+      color: #9475a9;
+      font-size: 16px;
+    }
+
+    .wish p {
+      white-space: pre-wrap;
+    }
+
+    .wish small {
+      color: #999;
+    }
+
+    @media print {
+      body { padding: 0; }
+    }
+  </style>
+`;
+
+page.body.innerHTML = `
+  <h1>Natthaporn & Pana</h1>
+  <div class="subtitle">Wedding Wishes · 14 March 2027</div>
+  ${content}
+`;
+
+// รอให้เนื้อหาและฟอนต์พร้อมก่อนพิมพ์
+page.fonts.ready.then(() => {
+  printWindow.focus();
+  printWindow.print();
+});
+});
+  
+  // 8. ป้องกันข้อความ HTML ที่ไม่ปลอดภัย
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>'"]/g, (tag) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "'": "&#39;",
+      '"': "&quot;"
+    }[tag]));
+  }
+
+  // 9. ตรวจสอบสถานะการ Login
+  onAuthStateChanged(auth, (user) => {
+    if (unsubscribeWishes) {
+      unsubscribeWishes();
+      unsubscribeWishes = null;
+    }
+
+    if (user) {
+      // เข้าสู่ระบบแล้ว
+      loginBox.style.display = "none";
+      logoutBtn.style.display = "block";
+      wishesList.style.display = "block";
+      document.getElementById("exportExcelBtn").style.display = "block";
+      document.getElementById("exportPdfBtn").style.display = "block";
+
+      // เริ่มโหลดคำอวยพร
+      loadWishes();
+
+    } else {
+      // ยังไม่ได้เข้าสู่ระบบ
+      loginBox.style.display = "block";
+      logoutBtn.style.display = "none";
+      wishesList.style.display = "none";
+      document.getElementById("exportExcelBtn").style.display = "none";
+      document.getElementById("exportPdfBtn").style.display = "none";
+
+      wishesList.innerHTML = "";
+      totalCount.textContent = "กรุณาเข้าสู่ระบบ";
+    }
+  });
+</script>
+
+
+</body>
+</html>
