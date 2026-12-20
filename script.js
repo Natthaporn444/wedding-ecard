@@ -25,7 +25,7 @@
         musicToggleBtn.classList.toggle("playing", playing);
         musicToggleBtn.setAttribute(
           "aria-label",
-          playing ? "ปิดเพลง" : "เปิดเพลง"
+          playing ? "ปิดเพลง" : "เปิดเพลง",
         );
       }
 
@@ -106,7 +106,7 @@
             }
           });
         },
-        { threshold: 0.1 }
+        { threshold: 0.1 },
       );
       items.forEach((el) => observer.observe(el));
     }
@@ -151,6 +151,19 @@
 
     window.toggleMusic = toggleMusic;
     window.openInvitation = openInvitation;
+    // ปุ่มลูกศรลอย กดแล้วเลื่อนลง
+    const scrollFloatBtn = document.querySelector(".scroll-float-btn");
+
+    if (scrollFloatBtn) {
+      scrollFloatBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+
+        window.scrollBy({
+          top: window.innerHeight * 0.75,
+          behavior: "smooth",
+        });
+      });
+    }
 
     if (musicToggleBtn) {
       musicToggleBtn.onclick = toggleMusic;
@@ -221,13 +234,13 @@
       const diff = Math.max(0, targetTime - Date.now());
       daysEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
       hoursEl.textContent = String(
-        Math.floor((diff % 86400000) / 3600000)
+        Math.floor((diff % 86400000) / 3600000),
       ).padStart(2, "0");
       minutesEl.textContent = String(
-        Math.floor((diff % 3600000) / 60000)
+        Math.floor((diff % 3600000) / 60000),
       ).padStart(2, "0");
       secondsEl.textContent = String(
-        Math.floor((diff % 60000) / 1000)
+        Math.floor((diff % 60000) / 1000),
       ).padStart(2, "0");
     }
     updateCountdown();
@@ -238,13 +251,10 @@
     if (wishForm) {
       (async () => {
         try {
-          const { initializeApp } = await import(
-            "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"
-          );
+          const { initializeApp } =
+            await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
           const { getFirestore, collection, addDoc, serverTimestamp } =
-            await import(
-              "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"
-            );
+            await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
 
           const firebaseConfig = {
             apiKey: "AIzaSyCRGKSXPSSGWbPrewBsKAVT75J45bK5nUo",
