@@ -246,13 +246,15 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // ระบบส่งคำอวยพร Firebase
+    // ระบบส่งคำอวยพร Firebase + LINE Notification
     const wishForm = document.getElementById("wishForm");
+
     if (wishForm) {
       (async () => {
         try {
           const { initializeApp } =
             await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+
           const { getFirestore, collection, addDoc, serverTimestamp } =
             await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
 
@@ -268,52 +270,118 @@
 
           const app = initializeApp(firebaseConfig);
           const db = getFirestore(app);
+
           const submitBtn = document.getElementById("submitBtn");
           const statusMessage = document.getElementById("statusMessage");
 
           wishForm.addEventListener("submit", async (e) => {
             e.preventDefault();
+
             const name = document.getElementById("guestName").value.trim();
             const message = document
               .getElementById("guestMessage")
               .value.trim();
+
+            // อ่าน Token จาก Turnstile
+            const turnstileToken = wishForm.querySelector(
+              '[name="cf-turnstile-response"]',
+            )?.value;
+
             if (!name || !message) return;
+
+            if (!turnstileToken) {
+              if (statusMessage) {
+                statusMessage.style.color = "#d87a90";
+                statusMessage.textContent =
+                  "กรุณายืนยันการตรวจสอบความปลอดภัยก่อนส่งคำอวยพรค่ะ";
+              }
+              return;
+            }
 
             if (submitBtn) {
               submitBtn.disabled = true;
               submitBtn.innerHTML = "กำลังส่งคำอวยพร...";
             }
-            if (statusMessage) statusMessage.textContent = "";
+
+            if (statusMessage) {
+              statusMessage.textContent = "";
+            }
 
             try {
+              // 1. บันทึกคำอวยพรลง Firestore ก่อน
               await addDoc(collection(db, "wedding_wishes"), {
                 name,
                 message,
                 createdAt: serverTimestamp(),
               });
-              if (statusMessage) {
-                statusMessage.style.color = "#4b8b68";
-                statusMessage.textContent = "ขอบคุณสำหรับคำอวยพรนะคะ/ครับ 💕";
+
+              // 2. ส่งข้อมูลไปยัง Cloudflare Worker
+              try {
+                const response = await fetch(
+                  "https://np-wedding-line-noti.natthaporn040477.workers.dev/notify",
+                  {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                      name,
+                      message,
+                      turnstileToken,
+                    }),
+                  },
+                );
+
+                if (!response.ok) {
+                  throw new Error("LINE notification failed");
+                }
+
+                const result = await response.json();
+
+                if (!result.success) {
+                  throw new Error("Notification was not successful");
+                }
+
+                if (statusMessage) {
+                  statusMessage.style.color = "#4b8b68";
+                  statusMessage.textContent = "ขอบคุณสำหรับคำอวยพรนะคะ/ครับ 💕";
+                }
+              } catch (notifyError) {
+                console.error("LINE notification error:", notifyError);
+
+                if (statusMessage) {
+                  statusMessage.style.color = "#b88645";
+                  statusMessage.textContent =
+                    "บันทึกคำอวยพรเรียบร้อยแล้ว แต่ระบบแจ้งเตือนขัดข้องค่ะ";
+                }
               }
+
               wishForm.reset();
             } catch (err) {
+              console.error("Firestore error:", err);
+
               if (statusMessage) {
                 statusMessage.style.color = "#d87a90";
                 statusMessage.textContent =
-                  "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง";
+                  "เกิดข้อผิดพลาดในการบันทึก กรุณาลองใหม่อีกครั้ง";
               }
             } finally {
+              // รีเซ็ต Turnstile เพื่อให้ส่งครั้งต่อไปได้
+              if (window.turnstile) {
+                window.turnstile.reset();
+              }
+
               if (submitBtn) {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `
-                  <svg class="wish-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="14" rx="2"/>
-                    <path d="M3 7 L12 13 L21 7"/>
-                    <path d="M8 16 L10 14"/>
-                    <path d="M16 16 L14 14"/>
-                  </svg>
-                  <span>ส่งคำอวยพร</span>
-                `;
+              <svg class="wish-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7 L12 13 L21 7"/>
+                <path d="M8 16 L10 14"/>
+                <path d="M16 16 L14 14"/>
+              </svg>
+              <span>ส่งคำอวยพร</span>
+            `;
               }
             }
           });
